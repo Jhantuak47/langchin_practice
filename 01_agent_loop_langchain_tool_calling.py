@@ -7,7 +7,8 @@ from langsmith import traceable
 load_dotenv()  
 
 MAX_ITERATION=10
-model = "qwen3.5:0.8b"
+# model = "qwen3.5:0.8b"
+model = "gemini-3.5-flash-lite"
 
 
 @tool
@@ -22,7 +23,6 @@ def get_product_price(product: str) -> float:
     }
 
     return prices.get(product, 0)
-
 
 @tool
 def apply_discount(price: float, discount_tier: str) -> float:
@@ -53,7 +53,8 @@ def run_agent(question: str):
        t.name: t for t in tools
    }
    print(f"tool dict: ({tool_dict})")
-   llm = init_chat_model(f"ollama: {model}", temperature=0)
+#    llm = init_chat_model(f"ollama: {model}", temperature=0)
+   llm = init_chat_model(f"google_genai:{model}", temprature=0)
    llm_with_tools = llm.bind_tools(tools)
 
    print(f"Question: {question}")
